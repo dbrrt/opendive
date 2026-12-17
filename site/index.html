@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenDive — A desktop widget that runs a phrase on this computer</title>
+    <meta
+      name="description"
+      content="Say a phrase, or type it. Built-in phrases run on this computer. Anything else goes to the Claude CLI, and OpenDive performs the screen actions in the reply. macOS, Windows, and Linux."
+    />
+    <meta name="theme-color" content="#050a1c" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hero" id="top">
+      <canvas class="sky" id="night" aria-hidden="true"></canvas>
+      <nav aria-label="Primary">
+        <a class="brand" href="#top">
+          <img src="icon.svg" width="28" height="28" alt="" />
+          OpenDive
+        </a>
+        <a href="#try">Try</a>
+        <a href="#here">On this computer</a>
+        <a href="#run">Run</a>
+      </nav>
+      <div class="stage">
+        <div class="bar hero-bar">
+          <div class="row">
+            <span class="dot" aria-hidden="true"></span>
+            <p class="words" id="hero-words">open downloads</p>
+            <svg class="mic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M6 11a6 6 0 0 0 12 0M12 17v3"></path>
+            </svg>
+          </div>
+          <p class="hint">Speak, or type a command. ⌃ Space</p>
+        </div>
+      </div>
+      <div class="pitch">
+        <h1>A desktop widget that runs a phrase on this computer.</h1>
+        <p>
+          Say a phrase, or type it. Control–Space shows the bar. A phrase
+          OpenDive knows stays on this computer. Any other request goes to the
+          Claude CLI, with its tools turned off, and OpenDive performs the
+          screen actions in the reply.
+        </p>
+        <div class="links">
+          <a class="button" href="#run">Run OpenDive</a>
+          <a class="quiet" href="#try">Try a phrase</a>
+        </div>
+        <p class="fits">macOS, Windows, and Linux · Zig 0.16</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="try" class="wrap">
+        <h2>Try a phrase</h2>
+        <p class="lead">
+          Pick one. The desktop below is a drawing of what OpenDive does next.
+        </p>
+        <div class="demo">
+          <div class="asks" role="group" aria-label="Sample phrases">
+            <button type="button" data-scene="label" aria-pressed="true">
+              <b>label Hello</b>
+              <span>Shows those words on screen for 7 seconds.</span>
+            </button>
+            <button type="button" data-scene="point" aria-pressed="false">
+              <b>point to the Search button</b>
+              <span>Marks that control when one name matches.</span>
+            </button>
+            <button type="button" data-scene="type" aria-pressed="false">
+              <b>put Hello in the page</b>
+              <span>That phrase goes to Claude, then waits for Allow.</span>
+            </button>
+          </div>
+          <div class="desk">
+            <div class="bar">
+              <div class="row">
+                <span class="dot" aria-hidden="true"></span>
+                <p class="words" id="demo-words">label Hello</p>
+                <svg class="mic" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                  <path d="M6 11a6 6 0 0 0 12 0M12 17v3"></path>
+                </svg>
+              </div>
+              <p class="hint" id="demo-status" role="status">Done</p>
+            </div>
+            <div class="window">
+              <div class="chrome" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span>Notes</span>
+              </div>
+              <div class="page">
+                <div class="search">
+                  <div class="query">Find a note</div>
+                  <div class="go">
+                    Search
+                    <span class="pin" id="pin" hidden aria-hidden="true">Search</span>
+                  </div>
+                </div>
+                <p class="paper" id="paper"></p>
+              </div>
+            </div>
+            <p class="float-label" id="float-label">Hello</p>
+            <div class="review" id="review" hidden>
+              <h3>Do this?</h3>
+              <p>Typing Hello into the page.</p>
+              <div class="pair">
+                <button type="button" id="cancel">Cancel</button>
+                <button type="button" id="allow">Allow</button>
+              </div>
+              <p class="fine">Cancel is focused. Return sends nothing.</p>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          This drawing does not use your microphone or send anything.
+        </p>
+      </section>
+
+      <section id="here" class="wrap">
+        <h2>On this computer</h2>
+        <p class="lead">A phrase OpenDive knows runs here.</p>
+        <div class="cards">
+          <article>
+            <h3>Built-in phrases</h3>
+            <p>
+              Open, scroll, type, and label run here. <code>a little more</code>
+              repeats the last successful scroll, a shorter distance, within 15
+              seconds.
+            </p>
+          </article>
+          <article>
+            <h3>On the screen</h3>
+            <p>
+              <code>show numbers</code> marks up to 48 named controls for 20
+              seconds. <code>click 2</code> asks first. <code>screenshot</code>
+              copies the primary display to the clipboard.
+            </p>
+          </article>
+          <article>
+            <h3>Claude</h3>
+            <p>
+              Any other request becomes a plan of up to eight screen actions,
+              with the Claude CLI’s tools turned off. Typing or a shortcut in
+              that plan waits for Allow.
+            </p>
+          </article>
+          <article>
+            <h3>Speech</h3>
+            <p>
+              On macOS, the microphone button listens, and speech is recognized
+              on this Mac when it can be. The words leave only if the phrase is
+              not built in. On Windows and Linux, type the phrase.
+            </p>
+          </article>
+        </div>
+        <p class="note">
+          You can open Desktop, Downloads, Documents, Pictures, Videos,
+          Calendar, Mail, Calculator, Notes, Finder, Safari, System Settings,
+          Music, Photo Booth, Spotify, Chrome, Slack, or TextEdit. Opening an
+          app or a folder needs no extra permission.
+        </p>
+      </section>
+    </main>
+
+    <section class="dawn" id="run" aria-labelledby="run-title">
+      <canvas class="sky" id="day" aria-hidden="true"></canvas>
+      <div class="landing">
+        <h2 id="run-title">Run it</h2>
+        <p>
+          OpenDive needs Zig 0.16.0. macOS needs 13 or later. Linux needs an
+          X11 session. Wayland by itself is not supported in this build.
+        </p>
+        <pre><code>zig build run</code></pre>
+        <ul>
+          <li>Control–Space shows and hides the bar. Drag the bar to move it. Escape hides it.</li>
+          <li>On macOS, scrolling, clicking, typing, numbering, and pointing need Accessibility. screenshot needs Screen Recording.</li>
+          <li>The microphone button is on macOS. On Windows and Linux, type the phrase.</li>
+        </ul>
+        <p class="also">
+          When macOS asks, turn that permission on and try the phrase again.
+          <code>zig build test</code> runs the command tests.
+        </p>
+        <footer>
+          <a class="brand" href="#top">
+            <img src="icon.svg" width="26" height="26" alt="" />
+            OpenDive
+          </a>
+          <a href="#try">Try</a>
+          <a href="#here">On this computer</a>
+          <span>0.1.0</span>
+        </footer>
+      </div>
+    </section>
+  </body>
+</html>
